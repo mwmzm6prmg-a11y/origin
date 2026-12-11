@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DREAM PARK</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080d19;
+  color: white;
+  font-family: serif;
+  overflow-x: hidden;
+}
+
+/* 背景 */
+
+.park {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 75%,
+      rgba(103, 143, 190, 0.2),
+      transparent 50%),
+    linear-gradient(
+      to bottom,
+      #080d19,
+      #17263b 65%,
+      #090e18
+    );
+}
+
+/* 星 */
+
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#b8d9ff 1px, transparent 1px);
+  background-size: 90px 90px, 140px 140px;
+  background-position: 0 0, 40px 30px;
+  opacity: 0.5;
+}
+
+/* タイトル */
+
+header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: 55px;
+}
+
+header h1 {
+  font-size: 38px;
+  font-weight: normal;
+  letter-spacing: 9px;
+  color: #e6f3ff;
+  text-shadow: 0 0 20px #a9d8ff;
+}
+
+header p {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #a9bfd5;
+}
+
+/* 月 */
+
+.moon {
+  position: absolute;
+  top: 150px;
+  right: 12%;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #edf6ff;
+  box-shadow: 0 0 35px rgba(207, 231, 255, 0.7);
+}
+
+/* 観覧車 */
+
+.ferris {
+  position: absolute;
+  top: 270px;
+  left: 50%;
+  width: 230px;
+  height: 230px;
+  border: 2px solid rgba(220, 239, 255, 0.55);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 15px rgba(175, 215, 255, 0.3);
+  opacity: 0.55;
+}
+
+.ferris::before,
+.ferris::after {
+  content: "";
+  position: absolute;
+  background: rgba(220, 239, 255, 0.5);
+}
+
+.ferris::before {
+  width: 2px;
+  height: 230px;
+  left: 50%;
+}
+
+.ferris::after {
+  height: 2px;
+  width: 230px;
+  top: 50%;
+}
+
+.ferris-base {
+  position: absolute;
+  top: 480px;
+  left: 50%;
+  width: 120px;
+  height: 75px;
+  border-left: 2px solid #a9c8e5;
+  border-right: 2px solid #a9c8e5;
+  transform: translateX(-50%);
+  opacity: 0.5;
+}
+
+/* メリーゴーランド */
+
+.carousel-area {
+  position: relative;
+  z-index: 3;
+  margin: 220px auto 0;
+  width: 300px;
+  height: 310px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carousel {
+  width: 260px;
+  height: 260px;
+  position: relative;
+  border: 1px solid rgba(225, 242, 255, 0.7);
+  border-radius: 50%;
+  box-shadow:
+    0 0 20px rgba(177, 220, 255, 0.3),
+    inset 0 0 25px rgba(177, 220, 255, 0.15);
+  animation: rotate 35s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.horse {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  margin: -32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(225, 242, 255, 0.8);
+  background: rgba(193, 221, 245, 0.16);
+  color: #edf7ff;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-align: center;
+  backdrop-filter: blur(5px);
+}
+
+.horse:nth-child(1) {
+  top: 0%;
+  left: 50%;
+}
+
+.horse:nth-child(2) {
+  top: 25%;
+  left: 93%;
+}
+
+.horse:nth-child(3) {
+  top: 75%;
+  left: 93%;
+}
+
+.horse:nth-child(4) {
+  top: 100%;
+  left: 50%;
+}
+
+.horse:nth-child(5) {
+  top: 75%;
+  left: 7%;
+}
+
+.horse:nth-child(6) {
+  top: 25%;
+  left: 7%;
+}
+
+/* 中央 */
+
+.center {
+  position: absolute;
+  text-align: center;
+  color: #dcecff;
+  letter-spacing: 3px;
+  font-size: 12px;
+  text-shadow: 0 0 12px #b4d9ff;
+}
+
+/* 下部 */
+
+.footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 30px;
+  padding-bottom: 45px;
+  color: #8eaac4;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="park">
+
+  <div class="stars"></div>
+
+  <header>
+    <h1>DREAM PARK</h1>
+    <p>WELCOME TO MY DREAM</p>
+  </header>
+
+  <div class="moon"></div>
+
+  <div class="ferris"></div>
+  <div class="ferris-base"></div>
+
+  <div class="carousel-area">
+
+    <div class="carousel">
+
+      <a href="#fragile" class="horse">FRAGILE</a>
+      <a href="#sweet" class="horse">SWEET</a>
+      <a href="#classic" class="horse">CLASSIC</a>
+      <a href="#oddity" class="horse">ODDITY</a>
+      <a href="#cyber" class="horse">CYBER</a>
+      <a href="#secret" class="horse">SECRET</a>
+
+    </div>
+
+    <div class="center">
+      DREAM<br>
+      PARK
+    </div>
+
+  </div>
+
+  <div class="footer">
+    SELECT YOUR DREAM
+  </div>
+
+</div>
+
+</body>
+</html>
